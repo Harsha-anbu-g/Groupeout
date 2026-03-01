@@ -131,11 +131,8 @@ Groupeout/
 │   │   └── App.jsx             # Main app component
 │   └── package.json
 │
-└── skills/                     # Claude AI skills integration
-    ├── webapp-testing/         # Playwright testing skill
-    ├── frontend-design/        # UI/UX design skill
-    ├── doc-coauthoring/        # Documentation skill
-    └── ...                     # Other skills
+├── .gitignore
+└── README.md
 ```
 
 ## 📡 API Documentation
@@ -333,7 +330,7 @@ This project is licensed under the MIT License.
 
 ## 👥 Authors
 
-- Your Name - Initial work
+- **Harsha Anbu G** - Full-stack development
 
 ## 🙏 Acknowledgments
 
@@ -343,7 +340,7 @@ This project is licensed under the MIT License.
 
 ## 📞 Support
 
-For support, email support@groupeout.com or open an issue in the repository.
+For support, open an issue in the [GitHub repository](https://github.com/Harsha-anbu-g/Groupeout).
 
 ---
 

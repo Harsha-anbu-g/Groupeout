@@ -17,3 +17,9 @@ frontend/node_modules/
 # Env
 .env
 .env.local
+
+# Internal tooling
+skills/
+skills-README.md
+.claude-plugin/
+PROJECT_SUMMARY.md
