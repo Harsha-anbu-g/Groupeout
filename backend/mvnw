@@ -1,0 +1,27 @@
+#!/bin/sh
+# Maven Wrapper script
+# Simplified version for Groupeout
+
+set -e
+
+MAVEN_PROJECTBASEDIR="${MAVEN_BASEDIR:-$(cd "$(dirname "$0")" && pwd)}"
+MAVEN_WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ -f "$MAVEN_WRAPPER_PROPERTIES" ]; then
+  MAVEN_DIST_URL=$(grep 'distributionUrl' "$MAVEN_WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+fi
+
+MAVEN_HOME="$HOME/.m2/wrapper/dists/apache-maven-3.9.6"
+MAVEN_CMD="$MAVEN_HOME/bin/mvn"
+
+if [ ! -f "$MAVEN_CMD" ]; then
+  echo "Downloading Maven 3.9.6..."
+  mkdir -p "$HOME/.m2/wrapper/dists"
+  TEMP_ZIP=$(mktemp)
+  curl -sL "$MAVEN_DIST_URL" -o "$TEMP_ZIP"
+  unzip -q -o "$TEMP_ZIP" -d "$HOME/.m2/wrapper/dists"
+  rm "$TEMP_ZIP"
+fi
+
+exec "$MAVEN_CMD" "$@"
