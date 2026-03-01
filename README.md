@@ -330,6 +330,7 @@ VITE_API_URL=http://localhost:8080
 
 ## 🙏 Acknowledgments
 
+- Built with the help of [Claude Code](https://claude.ai) by Anthropic
 - Spring Boot team for the excellent framework
 - React team for the powerful UI library
 - All contributors who help improve this project
