@@ -7,7 +7,8 @@ public class AuthResponse {
     private Long userId;
     private boolean profileComplete;
 
-    public AuthResponse() {}
+    public AuthResponse() {
+    }
 
     public AuthResponse(String token, String email, String fullName, Long userId, boolean profileComplete) {
         this.token = token;

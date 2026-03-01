@@ -28,13 +28,20 @@ export default function Discover() {
 
     return (
         <div className="page animate-in">
-            <div className="page-header">
-                <h1 className="page-title">🔍 Discover Activities</h1>
+            {/* Page header with gradient accent */}
+            <div className="discover-header">
+                <div className="discover-header-label">
+                    <span className="discover-header-dot" />
+                    <span>EXPLORE</span>
+                </div>
+                <h1 className="discover-title">Discover Activities</h1>
                 <p className="page-subtitle">Find games and events happening near you</p>
             </div>
 
-            <div className="filters-bar glass-card">
-                <div style={{ flex: 1, minWidth: 200 }}>
+            {/* Filter bar */}
+            <div className="discover-filters glass-card">
+                <div className="discover-filter-group">
+                    <label className="discover-filter-label">Sport</label>
                     <select
                         className="form-input"
                         value={sportFilter}
@@ -46,7 +53,8 @@ export default function Discover() {
                         ))}
                     </select>
                 </div>
-                <div style={{ flex: 1, minWidth: 200 }}>
+                <div className="discover-filter-group">
+                    <label className="discover-filter-label">City</label>
                     <input
                         type="text"
                         className="form-input"
@@ -55,9 +63,41 @@ export default function Discover() {
                         onChange={(e) => setCityFilter(e.target.value)}
                     />
                 </div>
-                <Link to="/create" className="btn btn-primary">+ Create Activity</Link>
+                <Link to="/create" className="btn btn-primary">
+                    <span>+ Create</span>
+                </Link>
             </div>
 
+            {/* Sport quick-filters */}
+            <div className="discover-sport-chips">
+                <button
+                    className={`sport-chip ${sportFilter === '' ? 'active' : ''}`}
+                    onClick={() => setSportFilter('')}
+                >
+                    All
+                </button>
+                {SPORTS.slice(0, 8).map(s => (
+                    <button
+                        key={s.key}
+                        className={`sport-chip ${sportFilter === s.key ? 'active' : ''}`}
+                        onClick={() => setSportFilter(sportFilter === s.key ? '' : s.key)}
+                    >
+                        {s.icon} {s.label}
+                    </button>
+                ))}
+            </div>
+
+            {/* Results count */}
+            {!loading && (
+                <div className="discover-results-count">
+                    <span className="discover-count-num">{activities.length}</span>
+                    <span className="discover-count-text">
+                        {activities.length === 1 ? 'activity' : 'activities'} found
+                    </span>
+                </div>
+            )}
+
+            {/* Activity grid */}
             {loading ? (
                 <div className="loading-spinner"><div className="spinner" /></div>
             ) : activities.length > 0 ? (
@@ -78,16 +118,16 @@ export default function Discover() {
                                         </div>
                                     </div>
                                     {activity.description && (
-                                        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: 12 }}>
+                                        <p className="activity-card-desc">
                                             {activity.description.length > 100
                                                 ? activity.description.slice(0, 100) + '...'
                                                 : activity.description}
                                         </p>
                                     )}
                                     <div className="activity-card-meta">
-                                        <div className="activity-card-meta-item">📅 {formatDateTime(activity.dateTime)}</div>
-                                        <div className="activity-card-meta-item">📍 {activity.location}</div>
-                                        {activity.city && <div className="activity-card-meta-item">🏙️ {activity.city}</div>}
+                                        <div className="activity-card-meta-item">&#128197; {formatDateTime(activity.dateTime)}</div>
+                                        <div className="activity-card-meta-item">&#128205; {activity.location}</div>
+                                        {activity.city && <div className="activity-card-meta-item">&#127961; {activity.city}</div>}
                                     </div>
                                     <div className="activity-card-footer">
                                         <div className="player-count">
@@ -97,7 +137,7 @@ export default function Discover() {
                                             </div>
                                         </div>
                                         {activity.isJoined ? (
-                                            <span className="sport-badge" style={{ background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>✓ Joined</span>
+                                            <span className="sport-badge" style={{ background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>&#10003; Joined</span>
                                         ) : activity.status === 'OPEN' ? (
                                             <span className="btn btn-primary btn-sm">Join</span>
                                         ) : (
@@ -111,7 +151,7 @@ export default function Discover() {
                 </div>
             ) : (
                 <div className="empty-state glass-card">
-                    <div className="empty-state-icon">🏟️</div>
+                    <div className="empty-state-icon">&#127935;</div>
                     <h3>No activities found</h3>
                     <p>Try changing your filters or create a new activity</p>
                     <Link to="/create" className="btn btn-primary" style={{ marginTop: 16 }}>Create Activity</Link>

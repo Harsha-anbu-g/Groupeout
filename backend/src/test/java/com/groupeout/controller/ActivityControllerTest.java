@@ -4,28 +4,29 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.groupeout.dto.ActivityResponse;
 import com.groupeout.dto.CreateActivityRequest;
 import com.groupeout.model.User;
+import com.groupeout.repository.UserRepository;
+import com.groupeout.security.JwtTokenProvider;
 import com.groupeout.service.ActivityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
+@WebMvcTest(ActivityController.class)
+@Import({ com.groupeout.config.SecurityConfig.class, com.groupeout.security.JwtAuthenticationFilter.class })
 class ActivityControllerTest {
 
     @Autowired
@@ -37,11 +38,23 @@ class ActivityControllerTest {
     @MockBean
     private ActivityService activityService;
 
+    @MockBean
+    private JwtTokenProvider jwtTokenProvider;
+
+    @MockBean
+    private UserRepository userRepository;
+
     private CreateActivityRequest validActivityRequest;
     private ActivityResponse activityResponse;
+    private User testUser;
 
     @BeforeEach
     void setUp() {
+        testUser = new User();
+        testUser.setId(1L);
+        testUser.setEmail("test@example.com");
+        testUser.setFullName("Test User");
+
         validActivityRequest = new CreateActivityRequest();
         validActivityRequest.setTitle("Basketball Game");
         validActivityRequest.setSport("BASKETBALL");
@@ -59,16 +72,20 @@ class ActivityControllerTest {
         activityResponse.setStatus("OPEN");
         activityResponse.setCurrentPlayers(1);
         activityResponse.setMaxPlayers(10);
+
+        // Mock JWT filter chain so Bearer token auth works
+        when(jwtTokenProvider.validateToken("mock-token")).thenReturn(true);
+        when(jwtTokenProvider.getEmailFromToken("mock-token")).thenReturn("test@example.com");
+        when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(testUser));
     }
 
     @Test
-    @WithMockUser
     void createActivity_WithValidData_ShouldReturnActivityResponse() throws Exception {
-        when(activityService.createActivity(any(User.class), any(CreateActivityRequest.class)))
+        when(activityService.createActivity(any(), any(CreateActivityRequest.class)))
                 .thenReturn(activityResponse);
 
         mockMvc.perform(post("/api/activities")
-                .with(user("test@example.com"))
+                .header("Authorization", "Bearer mock-token")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(validActivityRequest)))
                 .andExpect(status().isOk())
@@ -79,13 +96,12 @@ class ActivityControllerTest {
     }
 
     @Test
-    @WithMockUser
     void createActivity_WithInvalidData_ShouldReturnBadRequest() throws Exception {
-        when(activityService.createActivity(any(User.class), any(CreateActivityRequest.class)))
+        when(activityService.createActivity(any(), any(CreateActivityRequest.class)))
                 .thenThrow(new RuntimeException("Invalid activity data"));
 
         mockMvc.perform(post("/api/activities")
-                .with(user("test@example.com"))
+                .header("Authorization", "Bearer mock-token")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(validActivityRequest)))
                 .andExpect(status().isBadRequest())
@@ -93,27 +109,25 @@ class ActivityControllerTest {
     }
 
     @Test
-    @WithMockUser
     void getActivities_ShouldReturnListOfActivities() throws Exception {
         List<ActivityResponse> activities = Arrays.asList(activityResponse);
-        when(activityService.getActivities(anyString(), anyString(), any(User.class)))
+        when(activityService.getActivities(any(), any(), any()))
                 .thenReturn(activities);
 
         mockMvc.perform(get("/api/activities")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Basketball Game"));
     }
 
     @Test
-    @WithMockUser
     void getActivities_WithFilters_ShouldReturnFilteredActivities() throws Exception {
         List<ActivityResponse> activities = Arrays.asList(activityResponse);
-        when(activityService.getActivities(eq("BASKETBALL"), eq("New York"), any(User.class)))
+        when(activityService.getActivities(eq("BASKETBALL"), eq("New York"), any()))
                 .thenReturn(activities);
 
         mockMvc.perform(get("/api/activities")
-                .with(user("test@example.com"))
+                .header("Authorization", "Bearer mock-token")
                 .param("sport", "BASKETBALL")
                 .param("city", "New York"))
                 .andExpect(status().isOk())
@@ -122,84 +136,78 @@ class ActivityControllerTest {
     }
 
     @Test
-    @WithMockUser
     void getActivity_WithValidId_ShouldReturnActivity() throws Exception {
-        when(activityService.getActivity(eq(1L), any(User.class)))
+        when(activityService.getActivity(eq(1L), any()))
                 .thenReturn(activityResponse);
 
         mockMvc.perform(get("/api/activities/1")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1));
     }
 
     @Test
-    @WithMockUser
     void getActivity_WithInvalidId_ShouldReturnNotFound() throws Exception {
-        when(activityService.getActivity(eq(999L), any(User.class)))
+        when(activityService.getActivity(eq(999L), any()))
                 .thenThrow(new RuntimeException("Activity not found"));
 
         mockMvc.perform(get("/api/activities/999")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isNotFound());
     }
 
     @Test
-    @WithMockUser
     void joinActivity_WithValidId_ShouldReturnUpdatedActivity() throws Exception {
         activityResponse.setCurrentPlayers(2);
-        when(activityService.joinActivity(eq(1L), any(User.class)))
+        when(activityService.joinActivity(eq(1L), any()))
                 .thenReturn(activityResponse);
 
         mockMvc.perform(post("/api/activities/1/join")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.currentPlayers").value(2));
     }
 
     @Test
-    @WithMockUser
     void joinActivity_WhenFull_ShouldReturnBadRequest() throws Exception {
-        when(activityService.joinActivity(eq(1L), any(User.class)))
+        when(activityService.joinActivity(eq(1L), any()))
                 .thenThrow(new RuntimeException("Activity is full"));
 
         mockMvc.perform(post("/api/activities/1/join")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("Activity is full"));
     }
 
     @Test
-    @WithMockUser
     void leaveActivity_WithValidId_ShouldReturnUpdatedActivity() throws Exception {
         activityResponse.setCurrentPlayers(0);
-        when(activityService.leaveActivity(eq(1L), any(User.class)))
+        when(activityService.leaveActivity(eq(1L), any()))
                 .thenReturn(activityResponse);
 
         mockMvc.perform(post("/api/activities/1/leave")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.currentPlayers").value(0));
     }
 
     @Test
-    @WithMockUser
     void getMyActivities_ShouldReturnUserActivities() throws Exception {
         List<ActivityResponse> activities = Arrays.asList(activityResponse);
-        when(activityService.getMyActivities(any(User.class)))
+        when(activityService.getMyActivities(any()))
                 .thenReturn(activities);
 
         mockMvc.perform(get("/api/activities/my")
-                .with(user("test@example.com")))
+                .header("Authorization", "Bearer mock-token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Basketball Game"));
     }
 
     @Test
-    void createActivity_WithoutAuthentication_ShouldReturnUnauthorized() throws Exception {
+    void createActivity_WithoutAuthentication_ShouldReturnForbidden() throws Exception {
         mockMvc.perform(post("/api/activities")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(validActivityRequest)))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isForbidden());
     }
 }

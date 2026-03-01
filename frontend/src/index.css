@@ -844,6 +844,137 @@ select.form-input {
 /* ========================================
    Dashboard
    ======================================== */
+
+/* Dashboard hero banner */
+.dash-hero {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  margin: 0 auto 32px;
+  max-width: 1200px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border: 1px solid var(--border-color);
+}
+
+.dash-hero-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dash-hero-orbs .orb-1 {
+  width: 300px;
+  height: 300px;
+  top: -30%;
+  right: -5%;
+}
+
+.dash-hero-orbs .orb-2 {
+  width: 250px;
+  height: 250px;
+  bottom: -40%;
+  left: 10%;
+}
+
+.dash-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.dash-greeting {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.dash-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin: 4px 0 8px;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dash-wave {
+  display: inline-block;
+  animation: wave 2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-8deg); }
+  40% { transform: rotate(14deg); }
+  50% { transform: rotate(-4deg); }
+  60% { transform: rotate(10deg); }
+  70% { transform: rotate(0deg); }
+}
+
+.dash-tagline {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Quick actions */
+.dash-actions {
+  display: flex;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+}
+
+.dash-action-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.dash-action-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  color: var(--text-primary);
+}
+
+.dash-action-icon {
+  font-size: 1.4rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 115, 22, 0.15);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.dash-action-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Stat card icon */
+.stat-icon {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -855,10 +986,28 @@ select.form-input {
 .stat-card {
   padding: 24px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-hero);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.stat-card:hover::after {
+  opacity: 1;
 }
 
 .stat-value {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 800;
   font-family: var(--font-display);
   background: var(--gradient-hero);
@@ -871,6 +1020,7 @@ select.form-input {
   font-size: 0.85rem;
   color: var(--text-muted);
   margin-top: 4px;
+  font-weight: 500;
 }
 
 .section-header {
@@ -903,6 +1053,135 @@ select.form-input {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* ========================================
+   Discover Page — Enhanced
+   ======================================== */
+.discover-header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+}
+
+.discover-header-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.discover-header-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.discover-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.discover-filters {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 20px 24px;
+}
+
+.discover-filter-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+.discover-filter-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.discover-sport-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sport-chip {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.sport-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.sport-chip.active {
+  background: var(--gradient-button);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+}
+
+.discover-results-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto 20px;
+}
+
+.discover-count-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.discover-count-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.activity-card-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
 }
 
 /* ========================================
@@ -1000,7 +1279,7 @@ select.form-input {
 }
 
 /* ========================================
-   Profile Page
+   Profile Page — Enhanced
    ======================================== */
 .profile-page {
   max-width: 800px;
@@ -1008,11 +1287,44 @@ select.form-input {
   padding: 32px 24px;
 }
 
-.profile-header {
+/* Profile banner */
+.profile-banner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(236, 72, 153, 0.06) 50%, rgba(6, 182, 212, 0.08) 100%);
+  border: 1px solid var(--border-color);
+}
+
+.profile-banner-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.profile-banner-orbs .orb-1 {
+  width: 250px;
+  height: 250px;
+  top: -40%;
+  right: -5%;
+}
+
+.profile-banner-orbs .orb-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50%;
+  left: 5%;
+}
+
+.profile-banner-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 32px;
 }
 
 .profile-avatar-large {
@@ -1027,35 +1339,150 @@ select.form-input {
   font-weight: 800;
   color: white;
   flex-shrink: 0;
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
 }
 
-.profile-info h1 {
-  font-size: 1.8rem;
+.profile-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   margin-bottom: 4px;
 }
 
-.profile-info .email {
+.profile-email {
   color: var(--text-muted);
   font-size: 0.95rem;
+  font-family: var(--font-mono);
 }
 
-.profile-info .location {
+.profile-location {
   display: flex;
   align-items: center;
   gap: 6px;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 0.9rem;
 }
 
-.profile-section {
-  margin-bottom: 32px;
+.profile-location-icon {
+  font-size: 1rem;
 }
 
-.profile-section h2 {
-  font-size: 1.2rem;
-  margin-bottom: 16px;
+/* Profile section header */
+.profile-section {
+  margin-bottom: 24px;
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.profile-section-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--text-secondary);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-about {
+  padding: 20px 24px;
+}
+
+.profile-about p {
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.profile-about p.muted,
+.muted {
+  color: var(--text-muted);
+}
+
+/* Stats strip */
+.profile-stats-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  margin-bottom: 28px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.profile-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.profile-stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border-color);
+}
+
+/* Profile interests */
+.profile-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Profile actions */
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Profile edit form */
+.profile-edit {
+  padding: 32px;
+}
+
+.profile-edit-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+}
+
+.profile-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.profile-edit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 /* ========================================
@@ -1165,9 +1592,42 @@ select.form-input {
     grid-template-columns: 1fr;
   }
 
-  .profile-header {
+  .profile-banner-content {
     flex-direction: column;
     text-align: center;
+  }
+
+  .profile-stats-strip {
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .profile-edit-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-hero {
+    padding: 32px 24px;
+  }
+
+  .dash-actions {
+    flex-direction: column;
+  }
+
+  .discover-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .discover-sport-chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .discover-sport-chips::-webkit-scrollbar {
+    display: none;
   }
 
   .auth-card,

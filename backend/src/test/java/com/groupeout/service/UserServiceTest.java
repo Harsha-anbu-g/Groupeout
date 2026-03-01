@@ -86,7 +86,7 @@ class UserServiceTest {
             userService.register(registerRequest);
         });
 
-        assertEquals("Email already exists", exception.getMessage());
+        assertEquals("Email already registered", exception.getMessage());
         verify(userRepository).existsByEmail("test@example.com");
         verify(userRepository, never()).save(any(User.class));
     }
@@ -116,7 +116,7 @@ class UserServiceTest {
             userService.login(loginRequest);
         });
 
-        assertEquals("Invalid credentials", exception.getMessage());
+        assertEquals("Invalid email or password", exception.getMessage());
         verify(userRepository).findByEmail("test@example.com");
         verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
@@ -130,7 +130,7 @@ class UserServiceTest {
             userService.login(loginRequest);
         });
 
-        assertEquals("Invalid credentials", exception.getMessage());
+        assertEquals("Invalid email or password", exception.getMessage());
         verify(userRepository).findByEmail("test@example.com");
         verify(passwordEncoder).matches("password123", "encoded-password");
     }

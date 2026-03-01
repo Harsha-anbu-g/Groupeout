@@ -3,6 +3,7 @@
 A full-stack social sports activity platform that helps people find and join sports activities in their area.
 
 ## 📋 Table of Contents
+
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
@@ -14,11 +15,13 @@ A full-stack social sports activity platform that helps people find and join spo
 ## ✨ Features
 
 ### User Management
+
 - 🔐 Secure authentication with JWT tokens
 - 👤 User profiles with bio, city, and sports interests
 - 📍 Location-based user matching
 
 ### Activity Management
+
 - 🏀 Create sports activities (Basketball, Soccer, Tennis, Cricket, Badminton, Swimming)
 - 🔍 Discover activities by sport and city
 - ✅ Join/leave activities
@@ -26,6 +29,7 @@ A full-stack social sports activity platform that helps people find and join spo
 - 👥 View participants and activity creators
 
 ### Social Features
+
 - 🎯 Filter activities by sport type and location
 - 📱 View your joined and created activities
 - 🌟 User profiles with interests and bio
@@ -33,6 +37,7 @@ A full-stack social sports activity platform that helps people find and join spo
 ## 🛠 Tech Stack
 
 ### Backend
+
 - **Java 21** (LTS) - Upgraded from Java 17
 - **Spring Boot 3.2.3** - Web framework
 - **Spring Security** - Authentication & Authorization
@@ -43,6 +48,7 @@ A full-stack social sports activity platform that helps people find and join spo
 - **JUnit 5 & Mockito** - Testing framework
 
 ### Frontend
+
 - **React 18** - UI framework
 - **React Router** - Navigation
 - **Vite** - Build tool & dev server
@@ -52,6 +58,7 @@ A full-stack social sports activity platform that helps people find and join spo
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Java 21 or higher
 - Node.js 16+ and npm
 - Git
@@ -88,7 +95,9 @@ npm run dev
 ```
 
 ### H2 Console (Development)
+
 Access the H2 database console at: `http://localhost:8080/h2-console`
+
 - JDBC URL: `jdbc:h2:mem:groupeout`
 - Username: `sa`
 - Password: (leave empty)
@@ -134,6 +143,7 @@ Groupeout/
 ### Authentication Endpoints
 
 #### Register
+
 ```http
 POST /api/auth/register
 Content-Type: application/json
@@ -149,6 +159,7 @@ Content-Type: application/json
 ```
 
 #### Login
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -162,6 +173,7 @@ Content-Type: application/json
 ### Activity Endpoints
 
 #### Create Activity
+
 ```http
 POST /api/activities
 Authorization: Bearer <token>
@@ -179,30 +191,35 @@ Content-Type: application/json
 ```
 
 #### Get All Activities
+
 ```http
 GET /api/activities?sport=BASKETBALL&city=New York
 Authorization: Bearer <token>
 ```
 
 #### Get Activity Details
+
 ```http
 GET /api/activities/{id}
 Authorization: Bearer <token>
 ```
 
 #### Join Activity
+
 ```http
 POST /api/activities/{id}/join
 Authorization: Bearer <token>
 ```
 
 #### Leave Activity
+
 ```http
 POST /api/activities/{id}/leave
 Authorization: Bearer <token>
 ```
 
 #### Get My Activities
+
 ```http
 GET /api/activities/my
 Authorization: Bearer <token>
@@ -211,12 +228,14 @@ Authorization: Bearer <token>
 ### User Endpoints
 
 #### Get User Profile
+
 ```http
 GET /api/users/profile
 Authorization: Bearer <token>
 ```
 
 #### Update Profile
+
 ```http
 PUT /api/users/profile
 Authorization: Bearer <token>
@@ -233,6 +252,7 @@ Content-Type: application/json
 ## 🧪 Testing
 
 ### Backend Tests
+
 ```bash
 cd backend
 
@@ -247,6 +267,7 @@ cd backend
 ```
 
 ### Frontend Tests
+
 ```bash
 cd frontend
 
@@ -277,6 +298,7 @@ npm test
 ## 📝 Environment Variables
 
 ### Backend (`application.properties`)
+
 ```properties
 # Database
 spring.datasource.url=jdbc:h2:mem:groupeout
@@ -292,6 +314,7 @@ app.cors.allowed-origins=http://localhost:5173
 ```
 
 ### Frontend (`.env`)
+
 ```env
 VITE_API_URL=http://localhost:8080
 ```

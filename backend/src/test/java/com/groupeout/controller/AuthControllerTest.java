@@ -4,13 +4,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.groupeout.dto.AuthResponse;
 import com.groupeout.dto.LoginRequest;
 import com.groupeout.dto.RegisterRequest;
+import com.groupeout.repository.UserRepository;
+import com.groupeout.security.JwtTokenProvider;
 import com.groupeout.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -19,8 +21,8 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
+@WebMvcTest(AuthController.class)
+@Import({ com.groupeout.config.SecurityConfig.class, com.groupeout.security.JwtAuthenticationFilter.class })
 class AuthControllerTest {
 
     @Autowired
@@ -31,6 +33,12 @@ class AuthControllerTest {
 
     @MockBean
     private UserService userService;
+
+    @MockBean
+    private JwtTokenProvider jwtTokenProvider;
+
+    @MockBean
+    private UserRepository userRepository;
 
     private RegisterRequest validRegisterRequest;
     private LoginRequest validLoginRequest;
@@ -69,13 +77,13 @@ class AuthControllerTest {
     @Test
     void register_WithDuplicateEmail_ShouldReturnBadRequest() throws Exception {
         when(userService.register(any(RegisterRequest.class)))
-                .thenThrow(new RuntimeException("Email already exists"));
+                .thenThrow(new RuntimeException("Email already registered"));
 
         mockMvc.perform(post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(validRegisterRequest)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("Email already exists"));
+                .andExpect(jsonPath("$.error").value("Email already registered"));
     }
 
     @Test

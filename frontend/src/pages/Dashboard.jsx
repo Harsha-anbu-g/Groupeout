@@ -25,39 +25,76 @@ export default function Dashboard() {
     }, []);
 
     if (loading) {
-        return <div className="loading-spinner"><div className="spinner" /></div>;
+        return (
+            <div className="loading-spinner">
+                <div className="spinner" />
+            </div>
+        );
     }
+
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
     return (
         <div className="page animate-in">
-            <div className="page-header">
-                <h1 className="page-title">
-                    Hey, {user?.fullName?.split(' ')[0]}! 👋
-                </h1>
-                <p className="page-subtitle">Ready to play? Here's what's happening nearby.</p>
+            {/* Dashboard hero banner */}
+            <div className="dash-hero">
+                <div className="dash-hero-orbs">
+                    <div className="orb orb-1" />
+                    <div className="orb orb-2" />
+                </div>
+                <div className="dash-hero-content">
+                    <span className="dash-greeting">{greeting}</span>
+                    <h1 className="dash-name">
+                        {user?.fullName?.split(' ')[0]}<span className="dash-wave">!</span>
+                    </h1>
+                    <p className="dash-tagline">Ready to play? Here's what's happening nearby.</p>
+                </div>
             </div>
 
+            {/* Stats row */}
             <div className="dashboard-stats">
                 <div className="stat-card glass-card">
+                    <div className="stat-icon">&#9889;</div>
                     <div className="stat-value">{activities.length}</div>
                     <div className="stat-label">Open Activities</div>
                 </div>
                 <div className="stat-card glass-card">
+                    <div className="stat-icon">&#128101;</div>
                     <div className="stat-value">{nearbyUsers.length}</div>
                     <div className="stat-label">Players Nearby</div>
                 </div>
                 <div className="stat-card glass-card">
+                    <div className="stat-icon">&#127942;</div>
                     <div className="stat-value">{myActivities.length}</div>
                     <div className="stat-label">Your Games</div>
                 </div>
                 <div className="stat-card glass-card">
+                    <div className="stat-icon">&#127919;</div>
                     <div className="stat-value">{user?.interests?.size || user?.interests?.length || 0}</div>
                     <div className="stat-label">Your Sports</div>
                 </div>
             </div>
 
+            {/* Quick actions */}
+            <div className="dash-actions">
+                <Link to="/create" className="dash-action-card glass-card">
+                    <span className="dash-action-icon">+</span>
+                    <span className="dash-action-label">Create Activity</span>
+                </Link>
+                <Link to="/discover" className="dash-action-card glass-card">
+                    <span className="dash-action-icon">&#128269;</span>
+                    <span className="dash-action-label">Discover</span>
+                </Link>
+                <Link to="/profile" className="dash-action-card glass-card">
+                    <span className="dash-action-icon">&#9881;</span>
+                    <span className="dash-action-label">Profile</span>
+                </Link>
+            </div>
+
+            {/* Activities section */}
             <div className="section-header">
-                <h2 className="section-title">🔥 Activities Near You</h2>
+                <h2 className="section-title">Activities Near You</h2>
                 <Link to="/discover" className="btn btn-secondary btn-sm">View All</Link>
             </div>
             {activities.length > 0 ? (
@@ -68,24 +105,25 @@ export default function Dashboard() {
                 </div>
             ) : (
                 <div className="empty-state glass-card">
-                    <div className="empty-state-icon">🏟️</div>
+                    <div className="empty-state-icon">&#127935;</div>
                     <h3>No activities yet</h3>
                     <p>Be the first to create one!</p>
                     <Link to="/create" className="btn btn-primary" style={{ marginTop: 16 }}>Create Activity</Link>
                 </div>
             )}
 
+            {/* Nearby players */}
             {nearbyUsers.length > 0 && (
                 <>
-                    <div className="section-header" style={{ marginTop: 40 }}>
-                        <h2 className="section-title">👥 Players With Similar Interests</h2>
+                    <div className="section-header" style={{ marginTop: 48 }}>
+                        <h2 className="section-title">Similar Players</h2>
                     </div>
                     <div className="grid-3">
                         {nearbyUsers.slice(0, 6).map(u => (
-                            <div key={u.id} className="user-card">
+                            <div key={u.id} className="user-card glass-card">
                                 <div className="user-avatar">{getInitials(u.fullName)}</div>
                                 <div className="user-card-name">{u.fullName}</div>
-                                <div className="user-card-location">📍 {u.area || u.city || 'Unknown'}</div>
+                                <div className="user-card-location">{u.area || u.city || 'Unknown'}</div>
                                 <div className="user-card-interests">
                                     {(u.interests instanceof Set ? Array.from(u.interests) : u.interests || []).slice(0, 3).map(sport => {
                                         const info = getSportInfo(sport);
@@ -122,8 +160,8 @@ function ActivityCard({ activity }) {
                     </div>
                 </div>
                 <div className="activity-card-meta">
-                    <div className="activity-card-meta-item">📅 {formatDateTime(activity.dateTime)}</div>
-                    <div className="activity-card-meta-item">📍 {activity.location}</div>
+                    <div className="activity-card-meta-item">&#128197; {formatDateTime(activity.dateTime)}</div>
+                    <div className="activity-card-meta-item">&#128205; {activity.location}</div>
                 </div>
                 <div className="activity-card-footer">
                     <div className="player-count">
